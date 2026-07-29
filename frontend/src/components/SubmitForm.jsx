@@ -7,7 +7,6 @@ export default function SubmitForm() {
   const [company, setCompany] = useState('');
   const [text, setText] = useState('');
   const [rating, setRating] = useState(5);
-  const [photoUrl, setPhotoUrl] = useState('');
   const [photoFile, setPhotoFile] = useState(null);
   
   const [status, setStatus] = useState({ loading: false, error: '', success: '' });
@@ -28,7 +27,6 @@ export default function SubmitForm() {
       formData.append('company', company);
       formData.append('text', text);
       formData.append('rating', rating);
-      formData.append('photo_url_input', photoUrl);
       if (photoFile) {
         formData.append('photo', photoFile);
       }
@@ -50,7 +48,6 @@ export default function SubmitForm() {
       setCompany('');
       setText('');
       setRating(5);
-      setPhotoUrl('');
       setPhotoFile(null);
     } catch (err) {
       setStatus({ loading: false, error: err.message, success: '' });
@@ -130,16 +127,6 @@ export default function SubmitForm() {
             type="file" 
             accept="image/*" 
             onChange={(e) => setPhotoFile(e.target.files[0])} 
-          />
-        </div>
-
-        <div className="form-group">
-          <label>Or Photo URL (Optional)</label>
-          <input 
-            type="url" 
-            placeholder="https://example.com/avatar.jpg" 
-            value={photoUrl} 
-            onChange={(e) => setPhotoUrl(e.target.value)} 
           />
         </div>
 
