@@ -88,4 +88,3 @@
 
 1. **Add Photo Cloud Storage**: Replace local disk upload with Supabase Storage or Cloudinary so images persist across server restarts.
 2. **Add Dark Mode Toggle for Widget**: Allow the embed script to support dark theme background matching third-party website themes.
-3. **Live Deployment**: Deploy backend to Render/Railway and frontend to Vercel/Netlify with a live SQLite/PostgreSQL cloud database.
